@@ -17,8 +17,9 @@ case "$name" in
   # 0.0.1-beta.159 loads API definitions that repeat a plain id in their schemas, as both do.
   exa|linkup) apps="0.0.1-beta.159" ;;
 esac
-# A package that connects to an MCP server pins 0.0.1-beta.164 or later: an app built with it keeps
-# the server's session open between calls.
+# A package that connects to an MCP server keeps the server's session open between calls from
+# 0.0.1-beta.164. A new package pins 0.0.1-beta.165 or later (AUTHORING.md). This check still passes
+# beta.164 for the packages already published with it.
 mcp=164
 case "$name" in
   # OneUp takes its API key in the server's URL, ClickHouse in a base64 header. The app sees either
