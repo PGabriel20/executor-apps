@@ -29,8 +29,29 @@ const reporteiConnect = defineProvider({
   name: "Reportei Connect",
   hosts: ["connect.reportei.com", "app.connect.reportei.com"],
   auth: {
-    // The authorization server supports dynamic client registration.
-    oauth: oauth2({ discover: url }),
+    // The authorization server supports dynamic client registration. Explicit scopes, because
+    // omitting them requests every advertised one, including credentials:reveal, which can hand out
+    // the account's API key and customer tokens. No other tool needs it.
+    oauth: oauth2({
+      discover: url,
+      scopes: [
+        "account:read",
+        "customers:read",
+        "customers:write",
+        "connections:read",
+        "connections:write",
+        "metrics:read",
+        "content:read",
+        "content:write",
+        "ads:read",
+        "ads:write",
+        "ads:activate",
+        "toolkits:read",
+        "toolkits:write",
+        "webhooks:read",
+        "webhooks:write",
+      ],
+    }),
     apiKey: secrets({
       label: "API key",
       guide: "Create an account and copy its API key from the [API key screen](https://app.connect.reportei.com/api-keys).",
